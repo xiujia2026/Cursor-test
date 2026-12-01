@@ -3,15 +3,19 @@
 <head>
   <script>
     (function () {
+      var dark = false;
+      try {
+        dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      } catch (error) {
+        dark = false;
+      }
       try {
         var stored = localStorage.getItem("site-theme");
-        var dark = stored
-          ? stored === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        if (stored === "dark" || stored === "light") dark = stored === "dark";
       } catch (error) {
-        document.documentElement.dataset.theme = "light";
+        /* keep the operating-system preference */
       }
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
     })();
   </script>
   <meta charset="utf-8" />
