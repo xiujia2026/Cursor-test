@@ -15,6 +15,15 @@
 
   <header class="site-header">
     <a class="brand" href="#top" id="brand-name">Xiujia Wu</a>
+    <div class="header-tools">
+      <label class="search">
+        <span class="visually-hidden">Search this page</span>
+        <input id="site-search" type="search" placeholder="Search this page" autocomplete="off" enterkeyhint="search" />
+      </label>
+      <p id="search-status" class="search-status" role="status"></p>
+      <button class="tool-button" type="button" id="theme-toggle" aria-pressed="false">Dark mode</button>
+      <button class="tool-button" type="button" id="print-page">Print</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">
       Menu
     </button>
@@ -41,6 +50,8 @@
         <a class="button button-primary" href="#research">See research</a>
         <a class="button button-ghost" href="#contact">Get in touch</a>
       </div>
+      <div class="now-card" id="now-card"></div>
+      <ul class="snapshot" id="snapshot"></ul>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-heading">
@@ -96,6 +107,7 @@
         <h2 id="skills-heading">Academic knowledge &amp; languages</h2>
         <p>Core coursework and language proficiency from the CV.</p>
       </div>
+      <div class="filter-row" id="skill-filters" role="group" aria-label="Filter coursework"></div>
       <div class="skill-grid" id="skills-grid"></div>
       <div class="lang-row" id="lang-row"></div>
     </section>
@@ -112,6 +124,8 @@
   <footer class="site-footer">
     <p id="footer-copy"></p>
   </footer>
+
+  <button class="to-top" type="button" id="to-top" hidden>Back to top</button>
 
   <script src="./content.js"></script>
   <script src="./app.js"></script>
