@@ -677,9 +677,31 @@ html[data-theme="dark"] .tool-button[aria-pressed="true"] {
 }
 
 @media print {
-  body {
-    background: white;
-    color: black;
+  html,
+  html[data-theme="dark"] {
+    --ink: #0a1f2e;
+    --ink-soft: #163347;
+    --sea: #1a6b6b;
+    --sea-bright: #2a9a8f;
+    --paper: #ffffff;
+    --muted: rgba(10, 31, 46, 0.72);
+    --line: rgba(10, 31, 46, 0.16);
+    color-scheme: light;
+  }
+
+  body,
+  html[data-theme="dark"] body {
+    background: #ffffff !important;
+    color: #0a1f2e !important;
+  }
+
+  html[data-theme="dark"] .now-card,
+  html[data-theme="dark"] .lang-chip,
+  html[data-theme="dark"] .nav-toggle,
+  html[data-theme="dark"] .button-ghost,
+  html[data-theme="dark"] .site-nav {
+    background: #ffffff;
+    color: #0a1f2e;
   }
 
   body::before,
@@ -700,6 +722,17 @@ html[data-theme="dark"] .tool-button[aria-pressed="true"] {
   .section[hidden],
   [data-search][hidden] {
     display: block !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kicker,
+  .hero h1,
+  .hero-lead,
+  .hero-actions,
+  .now-card,
+  .snapshot {
+    opacity: 1;
   }
 }
 

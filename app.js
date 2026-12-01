@@ -303,6 +303,10 @@
     toTop.hidden = window.scrollY < 480;
   };
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("pageshow", onScroll);
+  window.addEventListener("hashchange", onScroll);
+  window.addEventListener("load", onScroll);
+  onScroll();
   toTop.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
